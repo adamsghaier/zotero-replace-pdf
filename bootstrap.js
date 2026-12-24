@@ -268,6 +268,20 @@ async function pickPDF(win, title) {
   return typeof fp.file === "string" ? fp.file : fp.file.path;
 }
 
+// Redraw the item pane's preview of a PDF whose file just changed. Zotero's preview
+// skips an item it has already drawn, so discard it first, then render again. A
+// preview still "loading" is either about to read the new file or was put away while
+// out of view, and Zotero draws that one afresh when it's next shown.
+async function refreshPreviews(att) {
+  for (let win of Zotero.getMainWindows()) {
+    for (let preview of win.document.querySelectorAll("attachment-preview")) {
+      if (preview.item?.id !== att.id || preview.dataset.previewStatus === "loading") continue;
+      await preview.discard();
+      await preview.render();     // the current selection, if it changed meanwhile
+    }
+  }
+}
+
 async function addPDF(items, win) {
   let parent = paperWithoutPDF(items);
   if (!parent) return;
@@ -359,6 +373,7 @@ async function replacePDF(items, win) {
     return;
   }
   log(`${name}: replaced ${path}`);
+  refreshPreviews(att).catch(e => Zotero.logError(e));
 
   // Writing in place keeps the file's Date Created and Date Added. Correct Date
   // Added if it was wrong before, but never Date Created: changing it on a synced

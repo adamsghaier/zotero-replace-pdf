@@ -18,7 +18,7 @@ tags, notes and links to the attachment are left alone.
   differently.
 - Copies the old PDF aside, writes and verifies the new one, and puts the old one
   back if verification fails. Once it succeeds, the old PDF is deleted (no undo).
-- Closes and reopens the PDF if it's open, and reindexes it for full-text search.
+- Closes and reopens the PDF if it's open, redraws its preview in the item pane, and reindexes it for full-text search.
 
 **Add PDF** attaches the file the same way as Zotero's own Add Attachment → File…
 (same import and renaming). If ZotMoov is set to move new files, Add PDF has it move
