@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Replace PDF",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Right-click a paper → Add PDF or Replace PDF. Replacing writes the new PDF into the existing file (same name, no delete), so iCloud syncs it as an edit. The picked file is cleared from Downloads.",
   "author": "Adam Sghaier",
   "applications": {
@@ -9,7 +9,7 @@
       "id": "replace-pdf@adamsghaier.local",
       "update_url": "https://raw.githubusercontent.com/adamsghaier/zotero-replace-pdf/main/updates.json",
       "strict_min_version": "8.0",
-      "strict_max_version": "10.*"
+      "strict_max_version": "11.*"
     }
   },
   "homepage_url": "https://github.com/adamsghaier/zotero-replace-pdf"

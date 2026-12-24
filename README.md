@@ -41,7 +41,7 @@ has moved the file into its folder, since that move would otherwise reset it.
 menu short. Better BibTeX's Tools and File menus are unaffected. (It sets the item's `hidden`
 property, since macOS's native menus ignore CSS.)
 
-Works with stored and linked files. Zotero 8–10.
+Works with stored and linked files. Zotero 8–11.
 
 ## Install
 Download `replace-pdf.xpi` from the latest [release](../../releases/latest), then in

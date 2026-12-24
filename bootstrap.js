@@ -440,11 +440,12 @@ function run(action, context, what, hint = "") {
   });
 }
 
-function startup({ id }) {
+function startup({ id, rootURI }) {
   if (!Zotero.MenuManager) {
     log("Zotero.MenuManager not found; doing nothing");
     return;
   }
+  // Icons use context-fill, so Zotero colours them like its own (light, dark, hover).
   menuID = Zotero.MenuManager.registerMenu({
     menuID: "replace-pdf",
     pluginID: id,
@@ -453,12 +454,14 @@ function startup({ id }) {
       {
         menuType: "menuitem",
         l10nID: "add-pdf-menuitem",
+        icon: rootURI + "icons/add-pdf.svg",
         onShowing: (event, context) => context.setVisible(!!paperWithoutPDF(context.items)),
         onCommand: (event, context) => run(addPDF, context, "Add PDF"),
       },
       {
         menuType: "menuitem",
         l10nID: "replace-pdf-menuitem",
+        icon: rootURI + "icons/replace-pdf.svg",
         onShowing: (event, context) => context.setVisible(!!pdfFor(context.items)),
         onCommand: (event, context) => run(replacePDF, context, "Replace PDF",
           "\n\nIf the PDF was changed, a copy of the old one is in replaced-pdfs in your Zotero data directory."),
