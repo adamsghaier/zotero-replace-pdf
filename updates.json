@@ -82,6 +82,17 @@
               "strict_max_version": "11.*"
             }
           }
+        },
+        {
+          "version": "1.6.1",
+          "update_link": "https://github.com/adamsghaier/zotero-replace-pdf/releases/download/v1.6.1/replace-pdf.xpi",
+          "update_hash": "sha256:966fdfb7c997740d0597a0d9a2f53f3d636e369bf52364fda767f9b32e95d3e6",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "8.0",
+              "strict_max_version": "11.*"
+            }
+          }
         }
       ]
     }
